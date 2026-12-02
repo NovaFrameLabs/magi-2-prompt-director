@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MAGI-2 Prompt Director — Free 6-Part Cinema &amp; Native Audio Builder</title>
+    <style>
+      :root {
+        --bg: #09090d;
+        --panel: #111117;
+        --border: rgba(255, 255, 255, 0.12);
+        --gold: #e2b86b;
+        --gold-soft: #f3d299;
+        --text: #f5f5f7;
+        --muted: #a1a1aa;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+        background: radial-gradient(ellipse at top, rgba(226, 184, 107, 0.14), transparent 60%), var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 32px 18px 64px; }
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(226, 184, 107, 0.35);
+        background: rgba(226, 184, 107, 0.12);
+        color: var(--gold-soft);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      h1 { margin: 14px 0 8px; font-size: 32px; line-height: 1.2; }
+      .sub { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+      .banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        border: 1px solid rgba(226, 184, 107, 0.4);
+        background: linear-gradient(90deg, rgba(226, 184, 107, 0.14), rgba(17, 17, 23, 0.95));
+        margin-bottom: 24px;
+      }
+      .banner a {
+        text-decoration: none;
+        background: var(--gold);
+        color: #111;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 18px;
+      }
+      label { display: block; font-size: 12px; font-weight: 600; color: var(--gold-soft); margin-bottom: 6px; }
+      input, select, textarea {
+        width: 100%;
+        background: #07070a;
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+      textarea { resize: vertical; min-height: 96px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      button {
+        cursor: pointer;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .btn-primary { background: var(--gold); color: #111; }
+      .btn-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border); }
+      .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <span class="badge">Sand AI MAGI-2 (480B) · Free 6-Part Prompt Builder</span>
+      <h1>MAGI-2 Cinema &amp; Native Audio Prompt Director</h1>
+      <p class="sub">
+        Structure high-precision prompts for single-pass 1080p MAGI-2 video with synchronized lip-sync dialogue, Foley sound effects, and Omni-Reference (<code>@Image1</code>) syntax.
+      </p>
+
+      <div class="banner">
+        <div>
+          <strong style="font-size:14px;">Need 1080p MAGI-2 renders without a 480B GPU cluster or $29–$99/mo subscription?</strong>
+          <div style="font-size:12px;color:#d4d4d8;margin-top:2px;">Try 1 full 5s native-audio clip from $4.90 one-time · Auto-refunded on failed renders · Free AI Director &amp; Daily Start Frame.</div>
+        </div>
+        <a href="https://magi2online.com/magi-2-prompt-generator?utm_source=github_repo" target="_blank" rel="noopener">Open Magi2Online Studio →</a>
+      </div>
+
+      <div class="card">
+        <div class="grid">
+          <div>
+            <label for="mode">Workflow Mode</label>
+            <select id="mode">
+              <option value="t2v">Text-to-Video (4s–30s)</option>
+              <option value="i2v">Image-to-Video (Start + Optional End Frame)</option>
+              <option value="r2v">Omni-Reference (@Image1 / @Image2)</option>
+            </select>
+          </div>
+          <div>
+            <label for="preset">Style Preset</label>
+            <select id="preset">
+              <option value="cinema">35mm Anamorphic Cinema</option>
+              <option value="product">Macro Commercial Product Ad</option>
+              <option value="ugc">9:16 Handheld UGC Lip-Sync</option>
+              <option value="cyber">Neon Night Rain Tracking</option>
+            </select>
+          </div>
+          <div>
+            <label for="subject">1. Subject &amp; Framing</label>
+            <input id="subject" value="Medium close-up of a confident creative director in a warm cinema editing suite" />
+          </div>
+          <div>
+            <label for="camera">2. Camera Lens &amp; Motion</label>
+            <input id="camera" value="Slow 35mm anamorphic dolly-in, shallow depth of field" />
+          </div>
+          <div>
+            <label for="lighting">3. Lighting &amp; Atmosphere</label>
+            <input id="lighting" value="Warm amber tungsten key light against dark slate background" />
+          </div>
+          <div>
+            <label for="dialogue">4. Spoken Dialogue (optional, ~10–14 words / 5s)</label>
+            <input id="dialogue" value="Native 1080p video and synced sound, rendered in one pass." />
+          </div>
+          <div>
+            <label for="foley">5. Tactile Foley Cue</label>
+            <input id="foley" value="subtle chair creak and natural breath" />
+          </div>
+          <div>
+            <label for="ambience">6. Room Tone / Ambience</label>
+            <input id="ambience" value="quiet studio room acoustics" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="buildBtn">Build 6-Part MAGI-2 Prompt</button>
+          <button type="button" class="btn-secondary" id="copyBtn">Copy Prompt</button>
+          <a id="studioLink" href="https://magi2online.com/?utm_source=github_repo" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;background:rgba(226,184,107,0.16);color:#f3d299;border:1px solid rgba(226,184,107,0.4);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;">Run This Prompt on Magi2Online ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <label for="output">Compiled MAGI-2 Director Prompt</label>
+        <textarea id="output" readonly></textarea>
+        <p class="note" id="status">Tip: Keep quoted spoken lines to 10–14 words per 5 seconds for tight native lip-sync. Independent tool by NovaFrame Labs (not affiliated with Sand AI).</p>
+      </div>
+    </div>
+
+    <script>
+      const PRESETS = {
+        cinema: {
+          subject: "Medium close-up of a confident creative director in a warm cinema editing suite",
+          camera: "Slow 35mm anamorphic dolly-in, shallow depth of field",
+          lighting: "Warm amber tungsten key light against dark slate background",
+          dialogue: "Native 1080p video and synced sound, rendered in one pass.",
+          foley: "subtle natural breath and crisp vocal clarity",
+          ambience: "quiet studio room acoustics"
+        },
+        product: {
+          subject: "Ultra-detailed slow-motion macro shot of golden espresso crema pouring into a matte stoneware cup on wet slate",
+          camera: "Steady 85mm macro push-in with razor-thin focus plane",
+          lighting: "Warm desert-gold rim light with gentle rising steam",
+          dialogue: "",
+          foley: "crisp espresso extraction hiss and liquid pour",
+          ambience: "soft warm café room tone"
+        },
+        ugc: {
+          subject: "Vertical 9:16 handheld creator shot in a sunlit bathroom holding a glass skincare bottle",
+          camera: "Natural eye-level 28mm smartphone camera motion",
+          lighting: "Soft morning window daylight, authentic skin texture",
+          dialogue: "Stop dubbing silent clips later—look what single-pass native audio does.",
+          foley: "light glass bottle tap",
+          ambience: "clean close-mic indoor lavalier acoustics"
+        },
+        cyber: {
+          subject: "Low-angle tracking shot down a narrow neon-lit Tokyo alley in light midnight rain",
+          camera: "Smooth forward steadicam glide, 21:9 widescreen framing",
+          lighting: "Amber and crimson neon reflections shimmering across wet cobblestones, ramen shop steam",
+          dialogue: "",
+          foley: "steady rainfall on umbrellas and footsteps on wet stone",
+          ambience: "muted distant city hum"
+        }
+      };
+
+      const els = {
+        mode: document.getElementById("mode"),
+        preset: document.getElementById("preset"),
+        subject: document.getElementById("subject"),
+        camera: document.getElementById("camera"),
+        lighting: document.getElementById("lighting"),
+        dialogue: document.getElementById("dialogue"),
+        foley: document.getElementById("foley"),
+        ambience: document.getElementById("ambience"),
+        output: document.getElementById("output"),
+        studioLink: document.getElementById("studioLink"),
+        status: document.getElementById("status")
+      };
+
+      function buildPrompt() {
+        const prefix = els.mode.value === "r2v"
+          ? "Keep the exact face and wardrobe of @Image1 with the exact object from @Image2. "
+          : "";
+        const speech = els.dialogue.value.trim()
+          ? ` Looking naturally toward the lens and speaking clearly: "${els.dialogue.value.trim()}".`
+          : "";
+        const prompt = `${prefix}${els.subject.value.trim()}.${speech} ${els.camera.value.trim()}. ${els.lighting.value.trim()}. Native synchronized audio featuring ${els.foley.value.trim()} and ${els.ambience.value.trim()}.`;
+        els.output.value = prompt;
+        const modeParam = els.mode.value === "i2v" ? "image-to-video" : els.mode.value === "r2v" ? "reference-to-video" : "text-to-video";
+        els.studioLink.href = `https://magi2online.com/?prompt=${encodeURIComponent(prompt)}&mode=${modeParam}&utm_source=github_repo#magi2-studio`;
+      }
+
+      els.preset.addEventListener("change", () => {
+        const p = PRESETS[els.preset.value];
+        if (!p) return;
+        els.subject.value = p.subject;
+        els.camera.value = p.camera;
+        els.lighting.value = p.lighting;
+        els.dialogue.value = p.dialogue;
+        els.foley.value = p.foley;
+        els.ambience.value = p.ambience;
+        buildPrompt();
+      });
+
+      document.getElementById("buildBtn").addEventListener("click", buildPrompt);
+      document.getElementById("copyBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(els.output.value);
+          els.status.textContent = "Prompt copied to clipboard!";
+        } catch {
+          els.output.select();
+          document.execCommand("copy");
+          els.status.textContent = "Prompt copied!";
+        }
+      });
+
+      buildPrompt();
+    </script>
+  </body>
+</html>
